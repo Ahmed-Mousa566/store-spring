@@ -3,6 +3,7 @@ package com.store.web;
 import com.store.exception.CategoryNotFoundException;
 import com.store.exception.ConflictException;
 import com.store.exception.DuplicateNameException;
+import com.store.exception.SupplierNotFoundException;
 import com.store.web.dto.ErrorResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +28,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(CategoryNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleCategoryNotFound(CategoryNotFoundException e) {
+        return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(SupplierNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleSupplierNotFound(SupplierNotFoundException e) {
         return build(HttpStatus.NOT_FOUND, e.getMessage(), null);
     }
 
