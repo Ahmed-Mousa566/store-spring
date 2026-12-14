@@ -19,3 +19,6 @@ target/
 # OS files
 .DS_Store
 Thumbs.db
+
+# curl test body created during manual testing
+body.json

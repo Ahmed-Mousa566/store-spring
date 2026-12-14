@@ -1,0 +1,186 @@
+### Store API — all endpoints with an error case for each
+### Base URL (Ahmed's laptop: 8080 is used by NI ApplicationWebServer)
+@base = http://localhost:8081
+
+### Categories — GET all (200)
+GET {{base}}/api/categories
+
+### Categories — GET by id (200)
+GET {{base}}/api/categories/1
+
+### Categories — GET by id, error: missing id (404)
+GET {{base}}/api/categories/999
+
+### Categories — POST create (201)
+POST {{base}}/api/categories
+Content-Type: application/json
+
+{"name": "Monitors"}
+
+### Categories — POST create, error: duplicate name (409)
+POST {{base}}/api/categories
+Content-Type: application/json
+
+{"name": "Laptops"}
+
+### Categories — POST create, error: blank name (400 with fields)
+POST {{base}}/api/categories
+Content-Type: application/json
+
+{"name": ""}
+
+### Categories — PUT update (200) — use the id returned by POST above
+PUT {{base}}/api/categories/3
+Content-Type: application/json
+
+{"name": "Displays"}
+
+### Categories — PUT update, error: duplicate name (409)
+PUT {{base}}/api/categories/2
+Content-Type: application/json
+
+{"name": "Laptops"}
+
+### Categories — DELETE (204) — use the id returned by POST above
+DELETE {{base}}/api/categories/3
+
+### Categories — DELETE, error: category still has products (409)
+DELETE {{base}}/api/categories/1
+
+### Categories — GET products of a category (200)
+GET {{base}}/api/categories/2/products
+
+### Categories — GET products, error: missing category (404)
+GET {{base}}/api/categories/999/products
+
+### Suppliers — GET all (200)
+GET {{base}}/api/suppliers
+
+### Suppliers — GET by id (200)
+GET {{base}}/api/suppliers/1
+
+### Suppliers — GET by id, error: missing id (404)
+GET {{base}}/api/suppliers/999
+
+### Suppliers — POST create (201)
+POST {{base}}/api/suppliers
+Content-Type: application/json
+
+{"name": "Cairo Components", "phone": "01001234567", "city": "Cairo"}
+
+### Suppliers — POST create, error: duplicate name (409)
+POST {{base}}/api/suppliers
+Content-Type: application/json
+
+{"name": "Nile Tech", "phone": "0100", "city": "Cairo"}
+
+### Suppliers — POST create, error: missing city (400 with fields)
+POST {{base}}/api/suppliers
+Content-Type: application/json
+
+{"name": "No City Co", "phone": "0100"}
+
+### Suppliers — PUT update (200) — use the id returned by POST above
+PUT {{base}}/api/suppliers/3
+Content-Type: application/json
+
+{"name": "Cairo Components", "phone": "01001234567", "city": "Giza"}
+
+### Suppliers — PUT update, error: duplicate name (409)
+PUT {{base}}/api/suppliers/2
+Content-Type: application/json
+
+{"name": "Delta Computers", "phone": "0100", "city": "Cairo"}
+
+### Suppliers — DELETE (204) — use the id returned by POST above
+DELETE {{base}}/api/suppliers/3
+
+### Suppliers — DELETE, error: supplier still has products (409)
+DELETE {{base}}/api/suppliers/1
+
+### Suppliers — GET products of a supplier (200)
+GET {{base}}/api/suppliers/2/products
+
+### Suppliers — GET products, error: missing supplier (404)
+GET {{base}}/api/suppliers/999/products
+
+### Products — GET all (200)
+GET {{base}}/api/products
+
+### Products — GET by id (200)
+GET {{base}}/api/products/1
+
+### Products — GET by id, error: missing id (404)
+GET {{base}}/api/products/999
+
+### Products — POST create (201)
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name": "Mouse", "price": 500, "stock": 10, "categoryId": 2, "supplierId": 2}
+
+### Products — POST create, error: duplicate name (409)
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name": "USB-C hub", "price": 100, "stock": 1, "categoryId": 2, "supplierId": 2}
+
+### Products — POST create, error: missing category (404)
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name": "Keyboard", "price": 900, "stock": 5, "categoryId": 999, "supplierId": 2}
+
+### Products — POST create, error: price not positive (400 with fields)
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name": "Keyboard", "price": 0, "stock": 5, "categoryId": 2, "supplierId": 2}
+
+### Products — PUT update (200) — use the id returned by POST above
+PUT {{base}}/api/products/3
+Content-Type: application/json
+
+{"name": "Mouse", "price": 700, "stock": 10, "categoryId": 2, "supplierId": 2}
+
+### Products — PUT update, error: price change more than half (409)
+PUT {{base}}/api/products/2
+Content-Type: application/json
+
+{"name": "USB-C hub", "price": 2000, "stock": 40, "categoryId": 2, "supplierId": 2}
+
+### Products — sell (200) — use the id returned by POST above
+POST {{base}}/api/products/3/sell
+Content-Type: application/json
+
+{"quantity": 4}
+
+### Products — sell, error: more than stock (409)
+POST {{base}}/api/products/3/sell
+Content-Type: application/json
+
+{"quantity": 999}
+
+### Products — sell, error: quantity out of range (400 with fields)
+POST {{base}}/api/products/3/sell
+Content-Type: application/json
+
+{"quantity": 0}
+
+### Products — restock (200) — use the id returned by POST above
+POST {{base}}/api/products/3/restock
+Content-Type: application/json
+
+{"quantity": 5}
+
+### Products — restock, error: quantity out of range (400 with fields)
+POST {{base}}/api/products/3/restock
+Content-Type: application/json
+
+{"quantity": 1001}
+
+### Products — DELETE (204) — use the id returned by POST above
+DELETE {{base}}/api/products/3
+
+### Products — DELETE, error: missing id (404)
+DELETE {{base}}/api/products/999
