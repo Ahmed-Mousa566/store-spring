@@ -2,6 +2,8 @@
 # (G:\matrial\SL\project\store-spring\postgresql19) because drive C: is full.
 # It must never be committed or pushed with the project code.
 postgresql19/
+postgresql/
+postgresql-*-windows-x64.exe
 
 # Maven build output
 target/
