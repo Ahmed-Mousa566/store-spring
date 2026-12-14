@@ -1,0 +1,19 @@
+# PostgreSQL is installed inside this folder on Ahmed's laptop
+# (G:\matrial\SL\project\store-spring\postgresql19) because drive C: is full.
+# It must never be committed or pushed with the project code.
+postgresql19/
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+Thumbs.db
